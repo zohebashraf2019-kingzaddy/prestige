@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #050505;
+  --silver: #a6a6a6;
+  --platinum: #f5f5f5;
+  --nav-h: 76px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-h);
+  background: var(--ink);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  @apply bg-ink text-platinum font-sans antialiased;
+  overflow-x: hidden;
+}
+::selection {
+  background: #f5f5f5;
+  color: #050505;
+}
+
+/* film grain */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, 3%); }
+  80% { transform: translate(3%, 1%); }
+  100% { transform: translate(0, 0); }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12;
+  }
+  .eyebrow {
+    @apply font-display text-[11px] uppercase tracking-mega text-silver sm:text-xs;
+  }
+  .h-display {
+    @apply font-display font-semibold uppercase leading-[0.92] tracking-[-0.01em];
+  }
+  .metal {
+    background: linear-gradient(100deg, #8a8a8a 0%, #f5f5f5 28%, #a6a6a6 45%, #ffffff 60%, #8f8f8f 80%, #d9d9d9 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hairline {
+    @apply border-white/[0.12];
+  }
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden px-6 py-3.5 font-display text-[13px] font-medium uppercase tracking-[0.22em] transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white;
+  }
+  .btn-light {
+    @apply btn bg-white text-ink hover:bg-platinum;
+  }
+  .btn-light::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(0, 0, 0, 0.12) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.7s ease;
+  }
+  .btn-light:hover::after {
+    transform: translateX(120%);
+  }
+  .btn-ghost {
+    @apply btn border border-white/30 text-white hover:border-white hover:bg-white hover:text-ink;
+  }
+  .chip {
+    @apply whitespace-nowrap border border-white/15 px-4 py-2 font-display text-[12px] uppercase tracking-[0.2em] text-silver transition-colors hover:border-white/50 hover:text-white;
+  }
+  .chip-active {
+    @apply border-white bg-white text-ink hover:text-ink;
+  }
+  .field {
+    @apply w-full border border-white/15 bg-white/[0.03] px-4 py-3.5 text-[15px] text-white placeholder:text-white/30 transition-colors focus:border-white/60 focus:bg-white/[0.05] focus:outline-none;
+  }
+  .label {
+    @apply mb-2 block font-display text-[11px] uppercase tracking-[0.25em] text-silver;
+  }
+}
+
+/* geometric facet pattern — echoes the studio's 3D wall */
+.facets {
+  background-color: #0a0a0a;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.045) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(0, 0, 0, 0.5) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(255, 255, 255, 0.02) 25%, #0a0a0a 25%);
+  background-size: 64px 64px;
+  background-position: 32px 0, 32px 0, 0 0, 0 0;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .grain::after {
+    display: none;
+  }
+}
