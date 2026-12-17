@@ -12,7 +12,7 @@ export const site = {
   tagline: "It's not just a cut, it's the experience of having you look good & feel good!",
   description:
     "Experience precision haircuts, premium beard grooming, and personalized barber services at Prestige Hair Studio in Reno, Nevada. Reserve your appointment online today.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://prestige-hair-studio.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://prestige-two-lyart.vercel.app",
 
   address: {
     street: "1717 Locust St",
