@@ -12,6 +12,18 @@ export default function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const reduce = useReducedMotion();
   const [src, setSrc] = useState<string | null>(null);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    if (window.__prestigeIntroDone) return setReady(true);
+    const go = () => setReady(true);
+    window.addEventListener("prestige:intro-done", go);
+    const fallback = window.setTimeout(go, 2600);
+    return () => {
+      window.removeEventListener("prestige:intro-done", go);
+      window.clearTimeout(fallback);
+    };
+  }, []);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.15]);
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
@@ -65,7 +77,7 @@ export default function Hero() {
         <motion.p
           className="eyebrow flex items-center gap-4 text-white/80"
           initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
+          animate={ready ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: 0.8, delay: 0.2, ease }}
         >
           <span className="h-px w-10 bg-white/60" aria-hidden /> Est. 2022 <span className="text-white/30">|</span> Reno, Nevada
@@ -77,7 +89,7 @@ export default function Hero() {
               <motion.span
                 className="block"
                 initial={{ y: "110%" }}
-                animate={{ y: "0%" }}
+                animate={ready ? { y: "0%" } : undefined}
                 transition={{ duration: 1.2, delay: 0.35 + i * 0.12, ease }}
               >
                 {l}
@@ -88,7 +100,7 @@ export default function Hero() {
             <motion.span
               className="metal block animate-sheen whitespace-nowrap font-serif text-[0.46em] font-normal normal-case italic leading-[1.2] tracking-normal"
               initial={{ y: "110%" }}
-              animate={{ y: "0%" }}
+              animate={ready ? { y: "0%" } : undefined}
               transition={{ duration: 1.2, delay: 0.62, ease }}
             >
               The Prestige Experience.
@@ -99,7 +111,7 @@ export default function Hero() {
         <motion.div
           className="mt-7 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between"
           initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+          animate={ready ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: 1, delay: 0.9, ease }}
         >
           <div className="max-w-xl">

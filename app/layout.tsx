@@ -11,6 +11,7 @@ import Footer from "@/components/Footer";
 import MobileBookBar from "@/components/MobileBookBar";
 import JsonLd from "@/components/JsonLd";
 import { RouteLoaderProvider } from "@/components/RouteLoader";
+import IntroLoader from "@/components/IntroLoader";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -62,7 +63,16 @@ const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
+      <head>
+        {/* Returning in the same session: hide the welcome screen before first paint (no flash) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(sessionStorage.getItem("prestige-intro-seen")==="1")document.documentElement.classList.add("intro-seen")}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="grain">
+        <IntroLoader />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:text-ink"

@@ -85,7 +85,7 @@ export function LoaderLink({
   );
 }
 
-function LoaderScreen({ label }: { label: string }) {
+export function LoaderScreen({ label }: { label: string }) {
   return (
     <motion.div
       role="status"

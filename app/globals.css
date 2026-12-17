@@ -161,3 +161,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .pole, .clipper { animation: none !important; }
 }
+
+/* welcome screen already shown this session */
+.intro-seen #intro-loader { display: none; }
