@@ -4,11 +4,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
 import { barbers, getBarber } from "@/lib/barbers";
-import { services } from "@/lib/services";
 import { site } from "@/lib/site";
-import BookingPlanner from "@/components/BookingPlanner";
+import BookingBand from "@/components/BookingBand";
 import Portfolio from "@/components/Portfolio";
 import { InstagramIcon, MaskedLines, Reveal } from "@/components/ui";
+import { LoaderLink } from "@/components/RouteLoader";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -150,57 +150,25 @@ export default async function BarberPage({ params }: Props) {
         </div>
       </section>
 
-      {/* Services */}
-      <section className="border-t border-white/10 bg-coal py-24 sm:py-32" aria-labelledby="svc-title">
-        <div className="container-x">
-          <p className="eyebrow">Book with {first}</p>
-          <h2 id="svc-title" className="h-display mt-6 text-[clamp(2.2rem,5vw,4rem)]">Services</h2>
-          <ul className="mt-10 grid gap-px border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((s) => (
-              <li key={s.id} className="flex flex-col justify-between gap-6 bg-coal p-6">
-                <div>
-                  <h3 className="font-display text-xl uppercase tracking-wide">{s.name}</h3>
-                  <p className="mt-2 text-sm text-white/50">{s.description}</p>
-                </div>
-                <div className="flex items-end justify-between">
-                  <span>
-                    <span className="block font-display text-2xl font-semibold">{s.price}</span>
-                    <span className="text-xs uppercase tracking-[0.15em] text-white/40">{s.duration}</span>
-                  </span>
-                  <a
-                    href={s.contactOnly ? site.links.instagramDM : b.bookingUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-display text-xs uppercase tracking-[0.25em] text-white underline decoration-white/30 underline-offset-8 hover:decoration-white"
-                  >
-                    {s.contactOnly ? "Request" : "Book"}
-                  </a>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 text-xs text-white/40">Pricing and duration may vary by barber. Final pricing is shown on SQUIRE.</p>
-        </div>
-      </section>
+      <BookingBand id="book" barberName={b.name} />
 
-      <BookingPlanner presetBarber={b.slug} />
 
       {/* Other barbers */}
       <section className="py-24 sm:py-32" aria-labelledby="team-title">
         <div className="container-x">
           <div className="flex items-end justify-between gap-6">
             <h2 id="team-title" className="h-display text-[clamp(2.2rem,5vw,4rem)]">Meet the team</h2>
-            <Link href={`/barbers/${next.slug}`} className="hidden items-center gap-2 font-display text-xs uppercase tracking-[0.25em] text-white/60 hover:text-white sm:flex">
+            <LoaderLink href={`/barbers/${next.slug}`} label={`Pulling up ${next.name.split(" ")[0]}'s chair`} className="hidden items-center gap-2 font-display text-xs uppercase tracking-[0.25em] text-white/60 hover:text-white sm:flex">
               Next: {next.name} <ArrowRight className="h-4 w-4" />
-            </Link>
+            </LoaderLink>
           </div>
           <div className="mt-10 grid grid-cols-3 gap-3 sm:gap-5">
             {others.map((o) => (
-              <Link key={o.slug} href={`/barbers/${o.slug}`} className="group relative block aspect-[3/4] overflow-hidden border border-white/10">
+              <LoaderLink key={o.slug} href={`/barbers/${o.slug}`} label={`Pulling up ${o.name.split(" ")[0]}'s chair`} className="group relative block aspect-[3/4] overflow-hidden border border-white/10">
                 <Image src={o.photo} alt={o.photoAlt} fill sizes="33vw" className="object-cover object-top grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0" />
                 <span className="absolute inset-0 bg-gradient-to-t from-ink/90 via-transparent to-transparent" />
                 <span className="absolute bottom-3 left-3 font-display text-lg uppercase sm:bottom-5 sm:left-5 sm:text-3xl">{o.name}</span>
-              </Link>
+              </LoaderLink>
             ))}
           </div>
         </div>

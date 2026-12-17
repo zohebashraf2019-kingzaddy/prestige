@@ -15,24 +15,24 @@ export default function Intro() {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1.06, 1]);
 
   return (
     <section id="about" className="relative py-24 sm:py-36" aria-labelledby="about-title">
       <div className="container-x grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
         <div ref={ref} className="relative order-2 lg:order-1">
-          <div className="relative aspect-[4/5] overflow-hidden border border-white/10 sm:aspect-[5/6]">
-            <motion.div style={reduce ? undefined : { y }} className="absolute -inset-y-[10%] inset-x-0">
+          <div className="group relative aspect-[1322/928] overflow-hidden border border-white/10">
+            <motion.div style={reduce ? undefined : { scale }} className="absolute inset-0 origin-bottom">
               <Image
                 src="/images/team/team-group.webp"
                 alt="Daniel, Mikey, Aron and Jaime of Prestige Hair Studio in front of the studio's logo wall"
                 fill
                 sizes="(min-width:1024px) 50vw, 100vw"
-                className="object-cover object-[60%_center] grayscale"
+                className="object-cover object-center grayscale transition duration-1000 group-hover:grayscale-0"
               />
             </motion.div>
             <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
-            <p className="absolute bottom-5 left-5 font-serif text-xl italic text-white/90">Wells Avenue District, Reno</p>
+            <p className="absolute bottom-4 left-5 font-serif text-lg italic text-white/90 sm:text-xl">Daniel · Mikey · Aron · Jaime</p>
           </div>
           <div className="absolute -right-3 -top-3 hidden h-28 w-28 border-r border-t border-white/40 lg:block" aria-hidden />
           <div className="absolute -bottom-3 -left-3 hidden h-28 w-28 border-b border-l border-white/40 lg:block" aria-hidden />

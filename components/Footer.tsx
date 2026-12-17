@@ -4,6 +4,7 @@ import { nav, site } from "@/lib/site";
 import { services } from "@/lib/services";
 import { barbers } from "@/lib/barbers";
 import { FacebookIcon, GoogleIcon, InstagramIcon } from "./ui";
+import { LoaderLink } from "./RouteLoader";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -44,13 +45,13 @@ export default function Footer() {
 
           <FooterCol title="Services">
             {services.map((s) => (
-              <li key={s.id}><Link href="/#services" className="hover:text-white">{s.name.replace("Traditional ", "")}</Link></li>
+              <li key={s.id}><a href={site.links.booking} target="_blank" rel="noopener noreferrer" className="hover:text-white">{s.name.replace("Traditional ", "")}</a></li>
             ))}
           </FooterCol>
 
           <FooterCol title="Barbers">
             {barbers.map((b) => (
-              <li key={b.slug}><Link href={`/barbers/${b.slug}`} className="hover:text-white">{b.name}</Link></li>
+              <li key={b.slug}><LoaderLink href={`/barbers/${b.slug}`} label={`Pulling up ${b.name.split(" ")[0]}'s chair`} className="hover:text-white">{b.name}</LoaderLink></li>
             ))}
           </FooterCol>
 

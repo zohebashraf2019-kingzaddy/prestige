@@ -10,6 +10,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import MobileBookBar from "@/components/MobileBookBar";
 import JsonLd from "@/components/JsonLd";
+import { RouteLoaderProvider } from "@/components/RouteLoader";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -69,10 +70,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <JsonLd />
-        <Nav />
-        <main id="main">{children}</main>
-        <Footer />
-        <MobileBookBar />
+        <RouteLoaderProvider>
+          <Nav />
+          <main id="main">{children}</main>
+          <Footer />
+          <MobileBookBar />
+        </RouteLoaderProvider>
         {GA_ID && (
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />

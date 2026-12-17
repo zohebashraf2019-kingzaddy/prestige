@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import { LoaderLink } from "./RouteLoader";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { barbers } from "@/lib/barbers";
@@ -32,11 +32,12 @@ export default function Barbers() {
               transition={{ duration: 1, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="group relative"
             >
-              <Link
+              <LoaderLink
                 href={`/barbers/${b.slug}`}
+                label={`Pulling up ${b.name.split(" ")[0]}'s chair`}
                 className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-                onClick={() => track("barber_profile_view", { barber: b.slug })}
-                aria-label={`View ${b.name}'s profile`}
+                onNavigate={() => track("barber_profile_view", { barber: b.slug })}
+                ariaLabel={`View ${b.name}'s profile`}
               >
                 <div className="relative aspect-[3/4] overflow-hidden border border-white/10 bg-charcoal">
                   <Image
@@ -57,7 +58,7 @@ export default function Barbers() {
                     </span>
                   </div>
                 </div>
-              </Link>
+              </LoaderLink>
               {b.instagram && (
                 <a
                   href={b.instagram.url}

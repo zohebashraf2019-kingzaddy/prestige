@@ -31,7 +31,7 @@ export default function Hero() {
   const ease = [0.16, 1, 0.3, 1] as const;
 
   return (
-    <section ref={ref} id="top" className="relative h-[100svh] min-h-[640px] overflow-hidden bg-ink" aria-label="Welcome">
+    <section ref={ref} id="top" className="relative flex min-h-[100svh] flex-col overflow-hidden bg-ink" aria-label="Welcome">
       <motion.div style={reduce ? undefined : { scale, y }} className="absolute inset-0">
         <Image
           src="/video/hero-poster.jpg"
@@ -39,12 +39,12 @@ export default function Hero() {
           fill
           priority
           sizes="100vw"
-          className="object-cover"
+          className="object-cover object-[70%_center]"
         />
         {src && (
           <video
             ref={videoRef}
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover object-[70%_center]"
             src={src}
             poster="/video/hero-poster.jpg"
             autoPlay
@@ -56,10 +56,12 @@ export default function Hero() {
           />
         )}
       </motion.div>
-      <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-ink/60" aria-hidden />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(0,0,0,0.75)_100%)]" aria-hidden />
+      {/* legibility: dark text side, soft vignette, solid fade into the page */}
+      <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/55 to-ink/10" aria-hidden />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/70" aria-hidden />
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" aria-hidden />
 
-      <motion.div style={reduce ? undefined : { opacity: fade }} className="container-x relative z-10 flex h-full flex-col justify-end pb-24 pt-40 sm:pb-28">
+      <motion.div style={reduce ? undefined : { opacity: fade }} className="container-x relative z-10 flex flex-1 flex-col justify-end pb-20 pt-[150px] sm:pb-24 sm:pt-[170px]">
         <motion.p
           className="eyebrow flex items-center gap-4 text-white/80"
           initial={{ opacity: 0, y: 12 }}
@@ -69,7 +71,7 @@ export default function Hero() {
           <span className="h-px w-10 bg-white/60" aria-hidden /> Est. 2022 <span className="text-white/30">|</span> Reno, Nevada
         </motion.p>
 
-        <h1 className="h-display mt-6 text-[clamp(3.1rem,11vw,10.5rem)]">
+        <h1 className="h-display mt-5 max-w-[14ch] text-[clamp(3.2rem,min(13vw,14.5vh),9.5rem)]">
           {["More than", "a haircut."].map((l, i) => (
             <span key={l} className="block overflow-hidden">
               <motion.span
@@ -84,7 +86,7 @@ export default function Hero() {
           ))}
           <span className="block overflow-hidden">
             <motion.span
-              className="metal block animate-sheen font-serif text-[0.5em] font-normal normal-case italic leading-[1.15] tracking-normal"
+              className="metal block animate-sheen whitespace-nowrap font-serif text-[0.46em] font-normal normal-case italic leading-[1.2] tracking-normal"
               initial={{ y: "110%" }}
               animate={{ y: "0%" }}
               transition={{ duration: 1.2, delay: 0.62, ease }}
@@ -95,16 +97,16 @@ export default function Hero() {
         </h1>
 
         <motion.div
-          className="mt-8 flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between"
+          className="mt-7 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.9, ease }}
         >
           <div className="max-w-xl">
-            <p className="text-[17px] leading-relaxed text-white/70 sm:text-lg">
+            <p className="text-[16px] leading-relaxed text-white/75 sm:text-[17px]">
               Precision craftsmanship. Personalized grooming. Unmatched attention to detail. Experience a barbershop where looking good and feeling good go hand in hand.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <a
                 href={site.links.booking}
                 target="_blank"
@@ -137,7 +139,7 @@ export default function Hero() {
 
       <a
         href="#about"
-        className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-white/50 sm:flex"
+        className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-white/50 [@media(min-height:760px)]:sm:flex"
         aria-label="Scroll to learn more"
       >
         <span className="relative h-9 w-5 rounded-full border border-white/40">

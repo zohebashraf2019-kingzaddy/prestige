@@ -15,9 +15,9 @@ const features = [
 ];
 
 const shots = [
-  { src: "/images/gallery/mikey-beard-shape.webp", alt: "Detailed beard work at Prestige Hair Studio" },
-  { src: "/images/gallery/studio-hex-lights.webp", alt: "The Prestige floor under hexagon lights" },
-  { src: "/images/gallery/jaime-beard-fade.webp", alt: "Skin fade finished with a sculpted beard" },
+  { src: "/images/gallery/mikey-beard-detail.webp", alt: "Detailed beard and haircut work at Prestige Hair Studio", pos: "object-[center_30%]" },
+  { src: "/images/gallery/studio-hex-lights.webp", alt: "The Prestige floor under hexagon lights", pos: "object-[center_40%]" },
+  { src: "/images/gallery/jaime-beard-fade.webp", alt: "Skin fade finished with a sculpted beard", pos: "object-center" },
 ];
 
 export default function Experience() {
@@ -30,18 +30,12 @@ export default function Experience() {
           title={["The details", <span key="b" className="metal">make the difference.</span>]}
         />
 
-        <div className="mt-16 grid gap-6 md:grid-cols-12">
-          <Reveal className="md:col-span-5">
-            <Shot {...shots[0]} className="aspect-[4/5]" />
-          </Reveal>
-          <div className="grid gap-6 md:col-span-7">
-            <Reveal delay={0.1}>
-              <Shot {...shots[1]} className="aspect-[16/10]" pos="object-[center_30%]" />
+        <div className="mt-16 grid gap-4 sm:grid-cols-3 sm:gap-6">
+          {shots.map((shot, i) => (
+            <Reveal key={shot.src} delay={i * 0.1} className={i === 2 ? "hidden sm:block" : ""}>
+              <Shot {...shot} className="aspect-[4/5]" />
             </Reveal>
-            <Reveal delay={0.2} className="hidden md:block">
-              <Shot {...shots[2]} className="aspect-[16/8]" pos="object-[center_35%]" />
-            </Reveal>
-          </div>
+          ))}
         </div>
 
         <ul className="mt-16 grid border-l border-t border-white/10 sm:grid-cols-2 lg:grid-cols-4">
